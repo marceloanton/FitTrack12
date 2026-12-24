@@ -48,3 +48,69 @@ nav button{font-size:11px}
 .routine-import>p{font-size:11px;line-height:1.6;color:#aab4ab;margin:0 0 12px}.active-routine{margin-top:14px;padding-top:12px;border-top:1px solid #344034}.active-routine>b,.active-routine>small{display:block}.active-routine>b{font-size:12px;color:#e8eee8}.active-routine>small{font-size:10px;color:#aab4ab;margin-top:5px}.exercise-prescription{display:block;margin-top:5px;color:#a3b19f;font-size:10px;line-height:1.5}.preview-day{margin:14px 0;padding:12px;border:1px solid #344034;border-radius:10px;background:#141b16}.preview-day>b{font-size:12px;color:var(--accent)}.preview-day p{font-size:11px;line-height:1.5;color:#d1d9d1;margin:8px 0 0}.routine-preview{max-height:88vh}.routine-preview>p{font-size:11px;line-height:1.6;color:#b8c3b8}
 
 .routine-builder>p{font-size:11px;line-height:1.6;color:#aab4ab;margin:0 0 14px}.builder-field{display:block;margin:10px 0;color:#aeb9af;font-size:10px;font-weight:700}.builder-field input,.builder-field select,.builder-day-head input,.builder-day-head select{display:block;width:100%;margin-top:6px;background:#101512;border:1px solid #354037;border-radius:8px;padding:10px;color:#f3f5f3;font:12px 'DM Sans';min-width:0}.builder-field input:focus,.builder-field select:focus,.builder-day-head input:focus,.builder-day-head select:focus{outline:2px solid var(--accent);outline-offset:1px}.builder-days-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;font-size:12px}.builder-days-head span{color:var(--accent);font-size:10px}.builder-day{padding:12px;margin:12px 0;border:1px solid #394539;border-radius:12px;background:#141b16}.builder-day-head{display:grid;grid-template-columns:1fr 1.3fr auto;align-items:center;gap:6px}.builder-day-head input,.builder-day-head select{margin:0}.builder-day-head select{padding:10px 4px}.builder-remove{border:1px solid #57403c;border-radius:7px;padding:8px;background:#2b211f;color:#ff9b8b;font:600 9px 'DM Sans'}.builder-exercise{padding:10px 0;border-top:1px solid #303a31;margin-top:10px}.builder-numbers{display:grid;grid-template-columns:.7fr 1fr 1.2fr;gap:7px}.builder-numbers .builder-field{min-width:0}.exercise-remove{display:block;margin-left:auto}.builder-add-day{width:100%;padding:11px;border:1px dashed #64745f;border-radius:9px;background:#20291f;color:var(--accent);font:700 11px 'DM Sans';margin:8px 0 12px}.builder-download{margin-top:4px}.builder-footnote{display:block;margin-top:10px;color:#839084;font-size:9px;line-height:1.5}.builder-remove:disabled,.builder-add-day:disabled{opacity:.4}
+
+
+/* FitTrack 12 · renovación de interfaz */
+:root{color-scheme:dark;--surface:#171d19;--surface-2:#202821;--stroke:#303b32}
+body{background:#0c100d}
+.app{max-width:760px;padding-bottom:104px;background:#0c100d}
+header{height:68px;padding:0 20px;background:#101611;border-bottom:1px solid #263027;position:relative}
+.mark{width:36px;height:36px;border-radius:12px;font-size:23px}
+.brand b{font-size:17px;letter-spacing:.7px}
+.brand small{font-size:8px}
+.week{padding:7px 10px;border:1px solid #303c31;border-radius:10px;background:#171f18}
+.week strong{font-size:14px}
+.hero{position:relative;overflow:hidden;margin:16px 16px 14px;padding:23px 21px 19px;border:1px solid #3b4c38;border-radius:22px;background:radial-gradient(ellipse at 100% 0%,#3b5234 0%,transparent 48%),linear-gradient(145deg,#202d21,#151d17 75%);box-shadow:0 12px 30px #0003}
+.hero:after{content:"12";position:absolute;right:16px;top:7px;font:700 100px/1 Oswald;color:#ffffff08;pointer-events:none}
+.hero .eyebrow{font-size:9px;letter-spacing:1.8px}
+.hero h1{font:600 clamp(34px,8vw,46px)/1.03 Oswald;margin:13px 0 9px;letter-spacing:-.4px}
+.hero p{font-size:12px;max-width:250px;line-height:1.6;margin:0;color:#b6c2b6}
+.progress{margin-top:20px}
+.progress>div:first-child{align-items:center}
+.progress>div:first-child span{font-size:9px}
+.progress b{font:600 18px Oswald}
+.bar{height:7px;background:#39463a;margin:8px 0}
+.week-calendar{margin:0 16px 18px;padding:15px;border-radius:17px;background:#151c17;border:1px solid #2c382e}
+.week-calendar-head{margin-bottom:12px}
+.week-calendar-head b{font-size:18px}
+.week-day{padding:9px 1px 7px;border-radius:12px;gap:6px}
+.week-day b{font-size:17px}
+nav{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);margin:0;padding:9px 9px calc(9px + env(safe-area-inset-bottom));gap:4px;border-radius:18px 18px 0 0;border:1px solid #303b32;border-bottom:0;background:#141b16f2;backdrop-filter:blur(18px);box-shadow:0 -10px 35px #0006}
+nav button{min-height:48px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border-radius:12px;font-size:10px;font-weight:700;color:#9aa69b}
+nav button.active{background:#2a3828;color:var(--accent);box-shadow:inset 0 0 0 1px #526b45}
+.section-head{margin:8px 20px 16px;align-items:flex-end}
+.section-head h2{font:600 27px/1.1 Oswald;letter-spacing:.1px;margin:6px 0 0}
+.section-head small{font-size:9px}
+.pill{background:#202b20;border-color:#40513e;padding:7px 10px;font-size:9px;white-space:nowrap}
+.panel{background:linear-gradient(145deg,#1a221c,#151c17);border:1px solid #2d3a30;border-radius:17px;margin:0 16px 12px;padding:17px;box-shadow:0 5px 16px #0002}
+.panel-title{font-size:14px;margin-bottom:13px}
+.panel-title span{font-size:10px;color:#a5b1a6}
+.exercise{gap:11px;padding:14px 0;font-size:13px;line-height:1.45}
+.check{width:22px;height:22px;border-radius:8px}
+.how-btn{margin:0 0 10px 33px;padding:8px 11px;border-radius:9px;background:#202a21;border-color:#3e513d;font-size:11px}
+.tip{margin:12px 16px 18px;border:1px solid #3c4d38;border-left:3px solid var(--accent);background:#1c271d;border-radius:13px;padding:14px 15px}
+.tip b{font-size:9px}
+.tip p{font-size:12px;line-height:1.65;margin:7px 0 0}
+.macro{gap:9px;margin:0 16px 13px}
+.macro>div{background:linear-gradient(145deg,#1c261e,#151c17);border:1px solid #303d32;border-radius:15px;padding:16px}
+.macro b{font:600 27px Oswald}
+.macro small{font-size:10px}
+.form label{font-size:12px;margin-bottom:15px}
+.form input,.form textarea{min-height:46px;background:#101612;border:1px solid #39463b;border-radius:11px;font-size:13px;padding:13px}
+.form textarea{min-height:90px}
+.save{min-height:47px;border-radius:12px;font-size:13px;letter-spacing:.1px;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 12%,transparent)}
+.import-label{border-radius:11px;padding:14px;font-size:12px;background:#202a21;border-color:#43543f}
+.dayhead{gap:11px}
+.dayhead span{min-width:38px;height:34px;display:grid;place-items:center;background:#283729;border-radius:10px;font-size:12px}
+.dayhead b{font-size:14px}
+.line{font-size:12px;line-height:1.55;padding:12px 0}
+.history{padding:15px;font-size:12px}
+.history-title{font-size:20px}
+.plan-start input,.builder-field input,.builder-field select,.builder-day-head input,.builder-day-head select{min-height:44px;border-radius:10px;font-size:13px}
+.builder-day{border-radius:14px;background:#111813;border-color:#344136}
+.builder-add-day{border-radius:11px;padding:13px}
+.exercise-modal{border-radius:22px 22px 0 0;padding:25px 20px calc(20px + env(safe-area-inset-bottom))}
+.modal-backdrop{padding:0;align-items:flex-end}
+footer{padding-bottom:8px}
+@media(min-width:600px){.app{padding-bottom:30px}nav{position:sticky;transform:none;left:auto;bottom:auto;width:auto;margin:0 16px 24px;border-radius:14px;border:1px solid #303b32;padding:6px;background:#171f19;box-shadow:none}nav button{min-height:42px;flex-direction:row;font-size:12px}.hero{margin-top:22px}}
+@media(prefers-reduced-motion:no-preference){.save,.how-btn,nav button,.panel{transition:background .18s ease,border-color .18s ease,transform .18s ease}.save:active,.how-btn:active{transform:scale(.985)}}
