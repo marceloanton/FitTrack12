@@ -61,33 +61,34 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/fittrack-release.jks
-          cat > android/keystore.properties <<EOF
           python3 - <<'PY'
           import os
           from pathlib import Path
+
           def prop(value):
-              return value.replace("\\\\", "\\\\\\\\").replace("\\n", "\\\\n").replace("\\r", "\\\\r").replace(":", "\\\\:").replace("=", "\\\\=")
+              return (value.replace("\\\\", "\\\\\\\\")
+                           .replace("\\n", "\\\\n")
+                           .replace("\\r", "\\\\r")
+                           .replace(":", "\\\\:")
+                           .replace("=", "\\\\="))
+
           Path("android/keystore.properties").write_text(
               "storeFile=fittrack-release.jks\\n"
               + "storePassword=" + prop(os.environ["ANDROID_KEYSTORE_PASSWORD"]) + "\\n"
               + "keyAlias=" + prop(os.environ["ANDROID_KEY_ALIAS"]) + "\\n"
               + "keyPassword=" + prop(os.environ["ANDROID_KEY_PASSWORD"]) + "\\n"
           )
-          PY
-          python3 - <<'PY'
-          from pathlib import Path
-          import os
+
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          if "signingConfigs" not in s:
-              block = """
+          block = """
           def keystoreProperties = new Properties()
           def keystorePropertiesFile = rootProject.file("keystore.properties")
           keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 
           """
-              s = s.replace("android {", block + "android {", 1)
-              s = s.replace("    buildTypes {", """    signingConfigs {
+          s = s.replace("android {", block + "android {", 1)
+          s = s.replace("    buildTypes {", """    signingConfigs {
                   release {
                       storeFile file(keystoreProperties['storeFile'])
                       storePassword keystoreProperties['storePassword']
@@ -97,7 +98,7 @@ jobs:
               }
 
               buildTypes {""", 1)
-              s = s.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
+          s = s.replace("        release {", "        release {\\n            signingConfig signingConfigs.release", 1)
           s = s.replace("versionCode 1", "versionCode " + os.environ["VERSION_CODE"], 1)
           s = s.replace('versionName "1.0"', 'versionName "' + os.environ["VERSION_NAME"] + '"', 1)
           p.write_text(s)
