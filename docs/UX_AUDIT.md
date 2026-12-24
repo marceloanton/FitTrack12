@@ -71,7 +71,7 @@ Se incorporó en la pantalla **Rutina** un campo de fecha de inicio. La semana d
 ### Fase 1 — Corregir la experiencia central
 - [ ] Rediseñar el modelo de progreso: fecha, sesión, ejercicios y estado.
 - [ ] Resolver domingo/descanso y navegación entre días.
-- [ ] Vincular el plan de 12 semanas a una fecha de inicio o documentar explícitamente el modo manual.
+- [x] Vincular el plan de 12 semanas a una fecha de inicio elegida y calcular la semana automáticamente.
 - [ ] Validar peso y cintura con coma o punto decimal, límites y mensajes claros.
 - [ ] Permitir editar y eliminar registros.
 - [ ] Corregir los textos del contador para que describan exactamente lo que miden.
