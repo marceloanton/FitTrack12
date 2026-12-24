@@ -1,0 +1,35 @@
+{
+  "format": "fittrack-routine",
+  "version": 1,
+  "name": "Plan de fuerza - 12 semanas",
+  "coach": "Nombre del profesor",
+  "durationWeeks": 12,
+  "days": [
+    {
+      "day": "LUN",
+      "name": "Tren superior",
+      "exercises": [
+        {
+          "name": "Press de pecho en máquina",
+          "sets": 3,
+          "reps": "10-12",
+          "restSeconds": 90,
+          "notes": "Movimiento controlado"
+        }
+      ]
+    },
+    {
+      "day": "MIÉ",
+      "name": "Piernas",
+      "exercises": [
+        {
+          "name": "Prensa",
+          "sets": 3,
+          "reps": "12",
+          "restSeconds": 90,
+          "notes": "Usar un rango cómodo"
+        }
+      ]
+    }
+  ]
+}
