@@ -15,9 +15,25 @@ Aplicación Android de entrenamiento, nutrición y seguimiento personal.
 - Guía nutricional general con valores de referencia estáticos.
 - Registro local de peso, cintura y notas, con validación de valores y decimales con coma o punto.
 - Exportación e importación de respaldo JSON para sesiones, registros y fecha de inicio.
+- Importación de rutinas de entrenador mediante archivos `.fittrack`, con validación y vista previa antes de activarlas.
+- Rutinas importadas con series, repeticiones, descansos y notas por ejercicio.
+- Selector de color de énfasis persistente.
 - Pantalla Acerca de con identidad Mranalytics.
 
-> Los datos actuales se guardan en el almacenamiento local del navegador/WebView del dispositivo. La versión actual no ofrece sincronización, exportación ni restauración desde la interfaz. Antes de desinstalar o borrar los datos de la app, asumí que los registros locales pueden perderse.
+ > Los datos se guardan localmente en el dispositivo. No hay sincronización en la nube. Exportá respaldos periódicamente antes de desinstalar la app o borrar sus datos.
+
+## Importar una rutina de entrenador
+
+1. El profesor prepara un archivo JSON con el formato `fittrack-routine` versión `1` y lo guarda con extensión `.fittrack`.
+2. El alumno descarga el adjunto del correo en su teléfono.
+3. En FitTrack 12, abre **Rutina → Rutina del profesor → Seleccionar archivo de rutina**.
+4. Revisa la vista previa y toca **Importar y activar rutina**.
+
+La aplicación valida el archivo antes de importarlo. Se aceptan hasta cinco días (LUN, MAR, MIÉ, JUE y VIE), hasta 30 ejercicios por día, series, repeticiones, descanso y notas. El archivo debe ser JSON UTF-8 y no puede superar 1 MB.
+
+Plantilla lista para adaptar: [`docs/plantilla-rutina.fittrack`](docs/plantilla-rutina.fittrack).
+
+La importación reemplaza el plan activo, pero no elimina el historial de peso, cintura ni sesiones guardadas. Para volver al plan original, usar **Volver a la rutina original**.
 
 ## Requisitos
 
