@@ -13,7 +13,8 @@ Aplicación Android de entrenamiento, nutrición y seguimiento personal.
 - Marcado local de ejercicios.
 - Guías textuales y esquemas SVG animados orientativos.
 - Guía nutricional general con valores de referencia estáticos.
-- Registro local de peso, cintura y notas.
+- Registro local de peso, cintura y notas, con validación de valores y decimales con coma o punto.
+- Exportación e importación de respaldo JSON para sesiones, registros y fecha de inicio.
 - Pantalla Acerca de con identidad Mranalytics.
 
 > Los datos actuales se guardan en el almacenamiento local del navegador/WebView del dispositivo. La versión actual no ofrece sincronización, exportación ni restauración desde la interfaz. Antes de desinstalar o borrar los datos de la app, asumí que los registros locales pueden perderse.
