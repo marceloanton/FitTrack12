@@ -63,6 +63,7 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/fittrack-release.jks
           python3 - <<'PY'
           import os
+          import re
           from pathlib import Path
 
           def prop(value):
@@ -98,7 +99,14 @@ jobs:
               }
 
               buildTypes {""", 1)
-          s = s.replace("    buildTypes {\\n        release {", "    buildTypes {\\n        release {\\n            signingConfig signingConfigs.release", 1)
+          s, count = re.subn(
+              r"(buildTypes\\s*\\{\\s*release\\s*\\{)",
+              r"\\1\\n            signingConfig signingConfigs.release",
+              s,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("No se pudo insertar signingConfig dentro de buildTypes.release")
           s = s.replace("versionCode 1", "versionCode " + os.environ["VERSION_CODE"], 1)
           s = s.replace('versionName "1.0"', 'versionName "' + os.environ["VERSION_NAME"] + '"', 1)
           p.write_text(s)
@@ -111,14 +119,15 @@ jobs:
       - name: Locate and verify signed APK
         run: |
           set -e
-          APK_PATH="$(find android/app/build/outputs -type f -name '*.apk' | head -n 1)"
-          if [ -z "$APK_PATH" ]; then
-            echo "::error::No se encontró ningún APK generado."
-            find android/app/build/outputs -maxdepth 6 -type f -print || true
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "::error::No se encontró el APK esperado: $APK_PATH"
+            find android/app/build/outputs -maxdepth 8 -type f -print || true
             exit 1
           fi
+          unzip -l "$APK_PATH" | grep -q 'AndroidManifest.xml'
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          "$APKSIGNER" verify --verbose "$APK_PATH"
+          "$APKSIGNER" verify --verbose --print-certs "$APK_PATH"
           mkdir -p release
           cp "$APK_PATH" release/FitTrack12.apk
           ls -lh release/FitTrack12.apk
