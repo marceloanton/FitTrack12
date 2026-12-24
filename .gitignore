@@ -1,0 +1,8 @@
+node_modules/
+dist/
+src/*.backup
+.env
+.env.*
+!.env.example
+android/.gradle/
+android/app/build/
