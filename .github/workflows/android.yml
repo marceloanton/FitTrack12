@@ -63,21 +63,20 @@ jobs:
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/fittrack-release.jks
           python3 - <<'PY'
           import os
-          import re
           from pathlib import Path
 
           def prop(value):
-              return (value.replace("\\\\", "\\\\\\\\")
-                           .replace("\\n", "\\\\n")
-                           .replace("\\r", "\\\\r")
-                           .replace(":", "\\\\:")
-                           .replace("=", "\\\\="))
+              return (value.replace("\\", "\\\\")
+                           .replace("\n", "\\n")
+                           .replace("\r", "\\r")
+                           .replace(":", "\\:")
+                           .replace("=", "\\="))
 
           Path("android/keystore.properties").write_text(
-              "storeFile=fittrack-release.jks\\n"
-              + "storePassword=" + prop(os.environ["ANDROID_KEYSTORE_PASSWORD"]) + "\\n"
-              + "keyAlias=" + prop(os.environ["ANDROID_KEY_ALIAS"]) + "\\n"
-              + "keyPassword=" + prop(os.environ["ANDROID_KEY_PASSWORD"]) + "\\n"
+              "storeFile=fittrack-release.jks\n"
+              + "storePassword=" + prop(os.environ["ANDROID_KEYSTORE_PASSWORD"]) + "\n"
+              + "keyAlias=" + prop(os.environ["ANDROID_KEY_ALIAS"]) + "\n"
+              + "keyPassword=" + prop(os.environ["ANDROID_KEY_PASSWORD"]) + "\n"
           )
 
           p = Path("android/app/build.gradle")
@@ -89,7 +88,7 @@ jobs:
 
           """
           s = s.replace("android {", block + "android {", 1)
-          s = s.replace("    buildTypes {", """    signingConfigs {
+          signing = """    signingConfigs {
                   release {
                       storeFile file(keystoreProperties['storeFile'])
                       storePassword keystoreProperties['storePassword']
@@ -98,15 +97,17 @@ jobs:
                   }
               }
 
-              buildTypes {""", 1)
-          s, count = re.subn(
-              r"(buildTypes\s*\{\s*release\s*\{)",
-              r"\\1\\n            signingConfig signingConfigs.release",
-              s,
-              count=1,
+          """
+          s = s.replace("    buildTypes {", signing + "    buildTypes {", 1)
+          before, after = s.split("    buildTypes {", 1)
+          if "        release {" not in after:
+              raise SystemExit("No se encontró buildTypes.release")
+          after = after.replace(
+              "        release {",
+              "        release {\n            signingConfig signingConfigs.release",
+              1
           )
-          if count != 1:
-              raise SystemExit("No se pudo insertar signingConfig dentro de buildTypes.release")
+          s = before + "    buildTypes {" + after
           s = s.replace("versionCode 1", "versionCode " + os.environ["VERSION_CODE"], 1)
           s = s.replace('versionName "1.0"', 'versionName "' + os.environ["VERSION_NAME"] + '"', 1)
           p.write_text(s)
