@@ -16,11 +16,16 @@ Aplicación Android de entrenamiento, nutrición y seguimiento personal.
 - Registro local de peso, cintura y notas, con validación de valores y decimales con coma o punto.
 - Exportación e importación de respaldo JSON para sesiones, registros y fecha de inicio.
 - Importación de rutinas de entrenador mediante archivos `.fittrack`, con validación y vista previa antes de activarlas.
+- Creador visual de rutinas para profesores, con días, ejercicios, series, repeticiones, descansos y notas; descarga del archivo `.fittrack` para enviarlo por correo.
 - Rutinas importadas con series, repeticiones, descansos y notas por ejercicio.
 - Selector de color de énfasis persistente.
 - Pantalla Acerca de con identidad Mranalytics.
 
  > Los datos se guardan localmente en el dispositivo. No hay sincronización en la nube. Exportá respaldos periódicamente antes de desinstalar la app o borrar sus datos.
+
+## Crear una rutina para enviar
+
+En la sección **Rutina → Crear archivo para un alumno**, completar el nombre del plan, profesor y duración. Agregar días y ejercicios; cada ejercicio permite configurar series, repeticiones, descanso y notas. Al descargar, se genera un archivo `.fittrack` compatible con el importador. El archivo se puede adjuntar a un correo electrónico.
 
 ## Importar una rutina de entrenador
 
