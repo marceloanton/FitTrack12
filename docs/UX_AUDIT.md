@@ -48,7 +48,18 @@ Principios de experiencia:
 18. **Dependencia de Google Fonts.** Hay una importación remota. Asegurar que la app siga siendo legible sin conexión y considerar fuentes del sistema o empaquetadas.
 19. **Versionado visible.** La versión “1.0.13” está escrita directamente en la pantalla Acerca de; evitar que quede desactualizada tras cada release.
 
-## 3. Orden recomendado de trabajo
+## 3. Implementación inicial — fecha de inicio del plan
+
+Se incorporó en la pantalla **Rutina** un campo de fecha de inicio. La semana del programa se calcula automáticamente en bloques de siete días desde esa fecha y se conserva en el almacenamiento local con la clave `ft-start-date`. El encabezado muestra la semana calculada, un estado previo al inicio o el plan completado. El selector manual de semana fue retirado.
+
+**Alcance y limitaciones de esta primera implementación:**
+- La fecha se guarda localmente en el dispositivo; todavía no se sincroniza ni se incluye en una copia de seguridad.
+- El cálculo es temporal (siete días consecutivos desde la fecha elegida), no semanas de calendario de lunes a domingo.
+- La rutina semanal y sus ejercicios todavía son iguales en las 12 semanas; el número de semana no modifica automáticamente cargas, repeticiones ni ejercicios.
+- Cambiar o quitar la fecha de inicio reinicia el cálculo del período, pero no borra los registros anteriores.
+- La implementación requiere validación mediante `npm run build` y pruebas en Android antes de publicar una release.
+
+## 4. Orden recomendado de trabajo
 
 ### Fase 0 — Base y diagnóstico
 - [ ] Ejecutar `npm install` y `npm run build` en PC.
@@ -85,7 +96,7 @@ Principios de experiencia:
 - [ ] Probar registro, cierre/reapertura, rotación/cambio de pantalla y modo sin conexión.
 - [ ] Publicar una release solo después de revisar el checklist de aceptación.
 
-## 4. Criterios de aceptación UX
+## 5. Criterios de aceptación UX
 
 - En menos de unos segundos se entiende qué corresponde hacer hoy, incluso si es descanso.
 - Marcar un ejercicio no altera el historial de otros días.
@@ -97,7 +108,7 @@ Principios de experiencia:
 - La app sigue siendo usable sin conexión y con movimiento reducido.
 - La nutrición y el entrenamiento dejan claros sus límites orientativos.
 
-## 5. Decisiones pendientes — no asumir
+## 6. Decisiones pendientes — no asumir
 
 - ¿El plan de 12 semanas debe comenzar en una fecha elegida por el usuario o permitir elegir semana manualmente?
 - ¿El calendario debe permitir mover sesiones entre días?
@@ -105,7 +116,7 @@ Principios de experiencia:
 - ¿Qué perfil inicial se va a configurar (objetivo, experiencia y disponibilidad)? No convertir cifras genéricas en recomendaciones personales sin ese flujo.
 - ¿Se incluirán videos/fotos reales de ejercicios? El esquema SVG actual no sustituye ese material.
 
-## 6. Método de trabajo en el repositorio
+## 7. Método de trabajo en el repositorio
 
 Cada mejora debe:
 1. Tener un objetivo y un problema observable.
@@ -115,6 +126,6 @@ Cada mejora debe:
 5. No modificar la firma permanente, el keystore ni los secretos de GitHub Actions.
 6. No publicar una versión nueva hasta que el build y las pruebas de aceptación estén verificados.
 
-## 7. Estado de esta auditoría
+## 8. Estado de esta auditoría
 
 Esta es una revisión estática inicial del código. Los puntos identificados son oportunidades o riesgos observables en la implementación; todavía no se afirma que todos se hayan reproducido en un teléfono. Las tareas deben cerrarse con evidencia de prueba y commits pequeños.
