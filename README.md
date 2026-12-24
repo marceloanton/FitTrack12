@@ -9,7 +9,7 @@ Aplicación Android de entrenamiento, nutrición y seguimiento personal.
 ## Funcionalidades actuales
 
 - Rutina semanal de 5 días.
-- Selector manual de semana dentro de un programa de 12 semanas.
+- Cálculo automático de la semana del programa a partir de una fecha de inicio elegida.
 - Marcado local de ejercicios.
 - Guías textuales y esquemas SVG animados orientativos.
 - Guía nutricional general con valores de referencia estáticos.
