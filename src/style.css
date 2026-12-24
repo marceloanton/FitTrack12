@@ -16,3 +16,9 @@ footer b{color:#dce8dc}footer small{display:block;margin-top:7px;font-size:9px;l
 .about-card>small{display:block;margin-top:8px;color:#9aa79a;font-size:10px}
 .about-card .about-legal{margin-top:22px;font-size:9px;line-height:1.5;color:#778478}
 nav button{font-size:11px}
+
+.plan-start label{display:block;color:#b7f36b;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.plan-start input{display:block;width:100%;max-width:100%;background:#101512;border:1px solid #465342;border-radius:9px;padding:12px;color:#f3f5f3;font:13px 'DM Sans';color-scheme:dark}
+.plan-start input:focus{outline:2px solid #b7f36b;outline-offset:2px}
+.plan-status{font-size:11px;line-height:1.6;color:#c5d0c5;margin:12px 0 0}
+.plan-reset{margin-top:12px;background:transparent;border:1px solid #465342;color:#b7f36b;border-radius:8px;padding:9px 11px;font:600 11px 'DM Sans'}
