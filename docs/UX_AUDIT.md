@@ -77,8 +77,8 @@ Se incorporó en la pantalla **Rutina** un campo de fecha de inicio. La semana d
 - [ ] Corregir los textos del contador para que describan exactamente lo que miden.
 
 ### Fase 2 — Protección y continuidad de datos
-- [ ] Añadir exportación de datos en JSON.
-- [ ] Añadir importación con validación, vista previa y confirmación antes de reemplazar datos.
+- [x] Añadir exportación de datos en JSON.
+- [x] Añadir importación JSON con validación estructural y confirmación antes de reemplazar datos.
 - [ ] Documentar qué datos quedan en el dispositivo y qué sucede al borrar datos o desinstalar.
 - [ ] Evaluar sincronización solo después de definir privacidad, autenticación y recuperación.
 
