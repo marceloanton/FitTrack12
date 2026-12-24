@@ -108,16 +108,31 @@ jobs:
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleRelease
 
+      - name: Locate and verify signed APK
+        run: |
+          set -e
+          APK_PATH="$(find android/app/build/outputs -type f -name '*.apk' | head -n 1)"
+          if [ -z "$APK_PATH" ]; then
+            echo "::error::No se encontró ningún APK generado."
+            find android/app/build/outputs -maxdepth 6 -type f -print || true
+            exit 1
+          fi
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          "$APKSIGNER" verify --verbose "$APK_PATH"
+          mkdir -p release
+          cp "$APK_PATH" release/FitTrack12.apk
+          ls -lh release/FitTrack12.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FitTrack12-Android-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: release/FitTrack12.apk
           retention-days: 30
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/release/app-release.apk
+          files: release/FitTrack12.apk
           generate_release_notes: true
